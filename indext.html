@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD de Peliculas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- =====MENU=====-->
+    <div class="navbar navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="bi bi-film"></i>
+                CINEFLIX
+            </span>
+            <div class="d-flex gap-2">
+                <span class="userLogged text-white h2"></span>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAdd">
+                    <i class="bi bi-plus-circle"></i>
+                    Agregar Pelicula
+                </button>
+                <button id="btnEntrar" class="btn btn-primary">Entrar</button>
+                <button id="btnSalir" class="btn btn-danger" style="display: none">
+                    Salir
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!--=============SESION LOGIN=============-->
+    <section id="loginSection" class="login-container">
+        <div class="login-card">
+            <h2 class="text-center mb-4 h1">
+                <i class="bi bi-film"></i>
+                CINEFLIX
+            </h2>
+            <!---=====TABS=====-->
+
+            <!-- Tabs navs -->
+            <ul class="nav nav-tabs mb -4" id="authTabs" role="tablist">
+                <li class="nav-item">
+                    <button data-bs-target="#login" data-bs-toggle="tab" type="button" role="tab" id="login-tab"
+                        class="nav-link active">Login</button>
+                </li>
+                <li class="nav-item">
+                    <button data-bs-target="#register" data-bs-toggle="tab" type="button" role="tab" id="register-tab"
+                        class="nav-link">Register</button>
+                </li>
+            </ul>
+
+            <!-- Tabs content -->
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                    <form id="formLogin">
+                        <div class="mb-3">
+                            <label for="inputUser" class="form-label">Usuario</label>
+                            <input required placeholder="Ingrese su Usuario" type="text" class="form-control"
+                                id="inputUser">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Password</label>
+                            <input required placeholder="Ingrese su Contraseña" type="password" class="form-control"
+                                id="inputPassword">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade " id="register" role="tabpanel">
+                    <form id="formRegister">
+                        <div class="mb-3">
+                            <label for="inputNombre" class="form-label">Nombre Completo</label>
+                            <input required placeholder="Ingrese su Nombre Completo" type="text" class="form-control"
+                                id="inputNombre">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input required placeholder="Ingresar tu email" type="email" class="form-control"
+                                id="inputEmail">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputUserReg" class="form-label">Usuario</label>
+                            <input required placeholder="Ingresa un Usuario" type="text" class="form-control"
+                                id="inputUserReg">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputPasswordReg" class="form-label">Password</label>
+                            <input required placeholder="Minimo 6 caracteres" type="password" class="form-control"
+                                id="inputPasswordReg">
+                            <small class="text-muted">Debes tener por lo menos 6 caracteres</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputConfirmPassword" class="form-label">Confromar Password</label>
+                            <input required type="password" class="form-control" id="inputConfirmPassword">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Crear Usuario</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tabs content -->
+        </div>
+    </section>
+
+    <!--=============SESION DASHBORAD=============-->
+    <div id="dashboard" style="display: none;">
+        <!--=============GRID DE PELICULAS =============-->
+        <div class="container my-4">
+            <h4 class="mb-3">Todas las Peliculas</h4>
+            <div id="gridPeliculas" class="row g-4">
+
+            </div>
+            <div id="sinResultados" class="alert alert-info text-center" style="display: none;">
+                <i class="bi bi-search"></i>
+                No se encontraron Peliculas
+            </div>
+        </div>
+    </div>
+
+    <!-- ========MODDAL AGREGAR PELICULA ======= -->
+    <div class="modal fade" id="modalAdd" tabindex="-1" aria-labelledby="modalAddLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalAddLabel">AGREGAR PELICULA </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formPelicula">
+                        <div class="mb-3">
+                            <label for="inputTitulo" class="form-label">Titulo de la Pelicula</label>
+                            <input required placeholder="Ingrese el Nombre de la pelicula" type="text"
+                                class="form-control" id="inputTitulo">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputGenero" class="form-label">Genero</label>
+                            <select class="form-select" name="genero" id="inputGenero">
+                                <option value="">Seleccione el Genero</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Accion">Accion</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Ciencia Ficcion">Ciencia Ficcion</option>
+                                <option value="Otros">Otros</option>
+
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputDirector" class="form-label">Director</label>
+                            <input required placeholder="Ingresa el direcctor de la pelicula" type="text"
+                                class="form-control" id="inputDirector">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputAno" class="form-label">Año</label>
+                            <input required type="number" class="form-control" id="inputAno" min="1900">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputCalificacion" class="form-label">Calificacion (1-10)</label>
+                            <input required type="number" class="form-control" id="inputCalificacion" min="1" max="10"
+                                step="0.1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputDescripcion" class="form-label">Descripcion</label>
+                            <textarea class="form-control" id="inputDescripcion" rows="3 " required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputImagen" class="form-label">URL de la Imagen</label>
+                            <input required type="url" class="form-control" id="inputImagen">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnGuardarPelicula">Guardar Cambios </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--===========MODAL DETALLES =================-->
+
+    <!-- Modal -->
+    <div class="modal fade" id="ModalDetalles" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="detallesTitulo"></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img id="detallesImagen" src="" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-7">
+                            <p><b>Titulo:</b><span id="detallesTitulo"></span></p>
+                            <p><b>Genero:</b><span id="detallesGenero"></span></p>
+                            <p><b>Director:</b><span id="detallesDirector"></span></p>
+                            <p><b>Ano:</b><span id="detallesAno"></span></p>
+                            <p><b>Calificacion:</b><span id="detallesCalificacion"></span></p>
+                            <p><b>Descripcion:</b><span id="detallesDescripcion"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="localStorage.js"></script>
+
+</body>
+
+</html>
